@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartu Lebaran Idul Fitri</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold: #C9963A;
+  --gold-light: #F0C860;
+  --green-dark: #183020;
+  --green-mid: #264D35;
+  --cream: #FDF6E3;
+  --ink: #2A1A0A;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: radial-gradient(ellipse at 30% 30%, #264D35 0%, #183020 40%, #0D1E14 100%);
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* STARS */
+#stars { position:fixed; inset:0; pointer-events:none; z-index:0; }
+.star {
+  position:absolute; background:var(--gold-light); border-radius:50%;
+  animation: twinkle var(--d) ease-in-out infinite;
+  animation-delay: var(--dl); opacity:0;
+}
+@keyframes twinkle {
+  0%,100%{opacity:0;transform:scale(.4)} 50%{opacity:.9;transform:scale(1)}
+}
+
+/* PETALS */
+#petals { position:fixed; inset:0; pointer-events:none; z-index:1; }
+.petal {
+  position:absolute; border-radius:50% 0 50% 0;
+  animation: drift var(--pd) ease-in-out infinite;
+  animation-delay: var(--pdl); opacity:0;
+}
+@keyframes drift {
+  0%  { transform:translateY(0) rotate(0deg) scale(1); opacity:0; }
+  10% { opacity:.6; }
+  90% { opacity:.2; }
+  100%{ transform:translateY(-110vh) rotate(720deg) scale(.3); opacity:0; }
+}
+
+/* SCENE */
+.scene {
+  position:relative; z-index:10;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; height:100vh; gap:14px;
+  padding:20px;
+}
+
+.scene-label {
+  color:rgba(201,168,76,.55); font-size:clamp(.58rem,.15vw + .55rem, .7rem);
+  letter-spacing:3px; text-transform:uppercase; text-align:center;
+  animation: fadeUp 1s 1.5s both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+/* ENVELOPE */
+.envelope-wrap {
+  position:relative;
+  width: min(320px, 86vw);
+  height: min(220px, 59vw);
+  cursor:pointer;
+  filter:drop-shadow(0 16px 48px rgba(0,0,0,.7));
+  transition: transform .3s ease;
+  animation: fadeUp 1s .5s both;
+}
+.envelope-wrap:hover { transform: scale(1.04) translateY(-5px); }
+
+.env-body {
+  position:absolute; inset:0;
+  background: linear-gradient(160deg, #8A5514 0%, #6B3D08 55%, #3D2205 100%);
+  border-radius:4px; overflow:hidden;
+}
+.env-body::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,.018) 8px,rgba(255,255,255,.018) 9px);
+}
+
+.env-side-l, .env-side-r {
+  position:absolute; top:0; bottom:0; width:45%; pointer-events:none;
+}
+.env-side-l { left:0; background:linear-gradient(to right,rgba(0,0,0,.22),transparent); }
+.env-side-r { right:0; background:linear-gradient(to left,rgba(0,0,0,.22),transparent); }
+
+.env-v-bottom {
+  position:absolute; bottom:0; left:0; right:0; height:55%; pointer-events:none;
+  background:linear-gradient(135deg,transparent 50%,rgba(50,25,5,.4) 50%),
+             linear-gradient(225deg,transparent 50%,rgba(50,25,5,.4) 50%);
+}
+
+.env-flap {
+  position:absolute; top:0; left:0; right:0; height:50%;
+  background:linear-gradient(170deg,#A06820 0%,#7A4A10 100%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform .65s cubic-bezier(.4,0,.2,1);
+  z-index:5;
+}
+.env-flap::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 60%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+.env-seal {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:min(54px,15vw); height:min(54px,15vw);
+  background:radial-gradient(circle,#F0C860 0%,#C9963A 60%,#A07020 100%);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:min(1.5rem,5vw);
+  z-index:6;
+  box-shadow:0 0 0 3px rgba(201,168,76,.3),0 0 18px rgba(201,168,76,.5);
+  transition:transform .3s,opacity .3s,box-shadow .3s;
+}
+.env-seal::before {
+  content:''; position:absolute; inset:-4px;
+  border:1px solid rgba(201,168,76,.4); border-radius:50%;
+}
+.envelope-wrap:hover .env-seal {
+  box-shadow:0 0 0 3px rgba(201,168,76,.55),0 0 28px rgba(201,168,76,.9);
+}
+
+.env-border {
+  position:absolute; inset:3px;
+  border:1px solid rgba(201,150,58,.28); border-radius:3px;
+  pointer-events:none; z-index:7;
+}
+
+.env-hint {
+  position:absolute; bottom:-30px; left:50%; transform:translateX(-50%);
+  color:rgba(201,168,76,.6); font-size:clamp(.58rem,.15vw+.54rem,.68rem);
+  letter-spacing:2px; text-transform:uppercase; white-space:nowrap;
+  animation:pulse 2s ease-in-out infinite; pointer-events:none;
+}
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+/* OPEN STATE */
+.envelope-wrap.open { cursor:default; pointer-events:none; }
+.envelope-wrap.open .env-flap { transform:rotateX(180deg); }
+.envelope-wrap.open .env-seal { opacity:0; transform:translate(-50%,-50%) scale(0); }
+
+/* CARD OVERLAY */
+.card-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.86);
+  z-index:50;
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(8px,3vw,20px);
+  backdrop-filter:blur(8px);
+  opacity:0; pointer-events:none;
+  transition:opacity .45s ease;
+}
+.card-overlay.show { opacity:1; pointer-events:auto; }
+.card-overlay.closing { opacity:0; pointer-events:none; }
+
+/* FULL CARD */
+.full-card {
+  position:relative;
+  width:min(430px,96vw);
+  max-height:96vh;
+  overflow-y:auto; overflow-x:hidden;
+  background:linear-gradient(160deg,#1E4A30 0%,#0D2518 60%,#1A3A28 100%);
+  border-radius:4px;
+  box-shadow:
+    0 0 70px rgba(201,168,76,.2),
+    0 0 140px rgba(0,0,0,.9),
+    inset 0 0 0 5px rgba(201,168,76,0),
+    inset 0 0 0 6px rgba(201,168,76,.22);
+  transform:scale(.85) translateY(40px);
+  opacity:0;
+  transition:transform .6s cubic-bezier(.16,1,.3,1) .08s,opacity .45s .08s;
+  scrollbar-width:none;
+}
+.full-card::-webkit-scrollbar { display:none; }
+.card-overlay.show .full-card { transform:scale(1) translateY(0); opacity:1; }
+.card-overlay.closing .full-card {
+  transform:scale(.88) translateY(28px); opacity:0;
+  transition:transform .32s cubic-bezier(.4,0,1,1),opacity .28s;
+}
+.full-card::before { display:none; }
+.full-card::after { display:none; }
+
+/* Corner ornaments */
+.fc-corner { position:absolute; width:32px; height:32px; pointer-events:none; z-index:21; }
+.fc-tl { top:10px; left:10px; }
+.fc-tr { top:10px; right:10px; transform:scaleX(-1); }
+
+.fc-arch { width:100%; display:block; line-height:0; }
+
+.fc-moon {
+  display:block; text-align:center;
+  font-size:clamp(1.9rem,6vw,2.8rem);
+  padding:clamp(12px,3vw,20px) 0 4px;
+  animation:moonGlow 3s ease-in-out infinite;
+}
+@keyframes moonGlow {
+  0%,100%{filter:drop-shadow(0 0 10px rgba(201,168,76,.8))}
+  50%{filter:drop-shadow(0 0 22px rgba(240,208,128,1))}
+}
+
+.orn { display:flex; align-items:center; gap:8px; padding:0 clamp(16px,4vw,26px); margin:5px 0; }
+.orn-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.orn-dot { width:5px; height:5px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 5px rgba(201,168,76,.7); }
+
+.fc-title {
+  font-family:'Playfair Display',serif; font-weight:700;
+  font-size:clamp(1.05rem,3.2vw,1.38rem);
+  color:var(--gold); text-align:center;
+  padding:4px clamp(16px,4vw,24px) 0;
+  letter-spacing:1px; text-shadow:0 0 24px rgba(201,168,76,.45);
+  line-height:1.3;
+}
+.fc-title-sub {
+  font-family:'Playfair Display',serif; font-size:clamp(.58rem,1.7vw,.68rem);
+  color:rgba(201,168,76,.48); text-align:center;
+  letter-spacing:clamp(2px,1vw,4px); padding-bottom:2px;
+}
+
+.tabs {
+  display:flex; margin:10px clamp(14px,3.5vw,22px) 0;
+  border:1px solid rgba(201,168,76,.2); border-radius:2px; overflow:hidden;
+}
+.tab-btn {
+  flex:1; padding:clamp(7px,2vw,9px) 4px;
+  background:transparent; border:none; cursor:pointer;
+  font-family:'Raleway',sans-serif; font-size:clamp(.6rem,1.8vw,.7rem);
+  font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  color:rgba(201,168,76,.42); transition:all .3s;
+}
+.tab-btn.active { background:rgba(201,168,76,.12); color:var(--gold-light); border-bottom:2px solid var(--gold); }
+.tab-btn:first-child { border-right:1px solid rgba(201,168,76,.16); }
+.tab-btn:hover:not(.active) { background:rgba(201,168,76,.06); color:rgba(201,168,76,.62); }
+
+.msg-panel { display:none; }
+.msg-panel.active { display:block; }
+
+.fc-msg {
+  margin:10px clamp(14px,3.5vw,22px); padding:clamp(10px,2.5vw,14px) clamp(12px,3vw,18px);
+  background:rgba(255,255,255,.035); border:1px solid rgba(201,168,76,.17); border-radius:2px;
+}
+.fc-msg p {
+  color:rgba(253,246,227,.82); font-size:clamp(.78rem,3.5vw,.88rem);
+  line-height:1.9; text-align:center; font-weight:300;
+}
+.fc-msg p strong { color:var(--gold-light); font-weight:400; }
+
+.tol-note {
+  margin:0 clamp(14px,3.5vw,22px) 8px;
+  padding:8px clamp(12px,3vw,16px);
+  background:rgba(255,255,255,.022); border-left:2px solid rgba(201,168,76,.32);
+  border-radius:0 2px 2px 0;
+}
+.tol-note p { font-size:clamp(.7rem,3vw,.78rem); color:rgba(253,246,227,.48); line-height:1.7; font-style:italic; }
+.tol-note p span { color:rgba(201,168,76,.62); }
+
+.fc-from {
+  text-align:right; padding:2px clamp(18px,4.5vw,26px) 4px;
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(.7rem,3vw,.78rem); color:rgba(201,168,76,.48);
+}
+
+.fc-btns { display:flex; justify-content:center; padding:8px clamp(14px,3.5vw,22px) clamp(24px,5vw,32px); }
+.fc-btn {
+  width:100%; padding:clamp(12px,3.5vw,14px);
+  border:none; border-radius:2px;
+  font-family:'Raleway',sans-serif; font-size:clamp(.7rem,3vw,.78rem);
+  letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; transition:all .3s;
+}
+.fc-btn-p { background:linear-gradient(135deg,var(--gold) 0%,#A07020 100%); color:var(--ink); font-weight:700; }
+.fc-btn-p:hover { background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 100%); box-shadow:0 0 18px rgba(201,168,76,.45); transform:translateY(-1px); }
+.fc-btn-s { background:transparent; color:rgba(201,168,76,.52); border:1px solid rgba(201,168,76,.26); }
+.fc-btn-s:hover { border-color:var(--gold); color:var(--gold); }
+
+.cp { position:fixed; pointer-events:none; z-index:9999; }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="petals"></div>
+
+<div class="scene">
+  <div class="scene-label">Klik amplop untuk membuka ✦</div>
+
+  <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+    <div class="env-body">
+      <div class="env-side-l"></div>
+      <div class="env-side-r"></div>
+      <div class="env-v-bottom"></div>
+    </div>
+    <div class="env-flap"></div>
+    <div class="env-seal">🌙</div>
+    <div class="env-border"></div>
+    <div class="env-hint">Tap untuk membuka</div>
+  </div>
+</div>
+
+<!-- CARD OVERLAY -->
+<div class="card-overlay" id="overlay">
+  <div class="full-card">
+    <svg class="fc-corner fc-tl" viewBox="0 0 32 32" fill="none"><path d="M2 2L16 2L16 5L5 5L5 16L2 16Z" fill="#C9963A" opacity="0.65"/><circle cx="10" cy="10" r="2.2" fill="none" stroke="#C9963A" stroke-width="0.7" opacity="0.38"/></svg>
+    <svg class="fc-corner fc-tr" viewBox="0 0 32 32" fill="none"><path d="M2 2L16 2L16 5L5 5L5 16L2 16Z" fill="#C9963A" opacity="0.65"/><circle cx="10" cy="10" r="2.2" fill="none" stroke="#C9963A" stroke-width="0.7" opacity="0.38"/></svg>
+
+    <svg class="fc-arch" viewBox="0 0 430 50" xmlns="http://www.w3.org/2000/svg">
+      <rect width="430" height="50" fill="#264D35"/>
+      <g stroke="#C9963A" stroke-width="0.6" fill="none" opacity="0.48">
+        <path d="M180 48 Q215 7 250 48"/><path d="M108 48 Q143 7 178 48"/>
+        <path d="M252 48 Q287 7 322 48"/><path d="M36 48 Q71 7 106 48"/>
+        <path d="M324 48 Q359 7 394 48"/>
+        <circle cx="215" cy="9" r="1.8" fill="#C9963A" opacity="0.6"/>
+        <circle cx="143" cy="12" r="1.2" fill="#C9963A" opacity="0.42"/>
+        <circle cx="287" cy="12" r="1.2" fill="#C9963A" opacity="0.42"/>
+      </g>
+      <line x1="0" y1="49.5" x2="430" y2="49.5" stroke="#C9963A" stroke-width="0.6" opacity="0.38"/>
+    </svg>
+
+    <span class="fc-moon">🌙</span>
+
+    <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+    <div class="fc-title">Selamat Hari Raya<br>Idul Fitri</div>
+    <div class="fc-title-sub">1447 H &nbsp;·&nbsp; 2026 M</div>
+    <div class="orn" style="margin:6px 0 2px;"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('islam',this)">🌙 Teman Muslim</button>
+      <button class="tab-btn" onclick="switchTab('kristen',this)">✝ Teman Kristen</button>
+    </div>
+
+    <div class="msg-panel active" id="panel-islam">
+      <div class="fc-msg">
+        <p>
+          Minal 'Aidin wal Faizin.<br>
+          <strong>Mohon Maaf Lahir dan Batin.</strong><br><br>
+          Semoga Allah menerima amal ibadah kita,
+          mengampuni segala dosa, dan mempererat
+          tali silaturahmi kita. 🌿
+        </p>
+      </div>
+      <div class="tol-note">
+        <p>NOTE : Selamat merayakan hari kemenangan bersama keluarga tercinta. <span>Semoga damai selalu menyertai. ☪️</span></p>
+      </div>
+    </div>
+
+    <div class="msg-panel" id="panel-kristen">
+      <div class="fc-msg">
+        <p>
+          Selamat Hari Raya Idul Fitri! 🌙<br><br>
+          Di hari yang penuh kebaikan ini,
+          aku ingin mengucapkan <strong>mohon maaf lahir dan batin</strong>
+          atas segala khilaf dan salah kata selama ini.<br><br>
+          Meski kita berbeda keyakinan, persahabatan dan kasih kita
+          tidak pernah berbeda. Semoga Tuhan selalu memberkatimu. 🕊️
+        </p>
+      </div>
+      <div class="tol-note">
+        <p>NOTE : Perbedaan adalah anugerah. <span>Indahnya Indonesia ada pada keberagaman yang kita jaga bersama🤝</span></p>
+      </div>
+    </div>
+
+    <div class="orn" style="margin:6px 0 3px;"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+    <div class="fc-from">— Dengan kasih &amp; hormat 🌙</div>
+
+    <div class="fc-btns">
+      <button class="fc-btn fc-btn-s" onclick="closeCard()">✕ Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement('div'); s.className = 'star';
+  const sz = Math.random()*2.4+0.7;
+  s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*5}s;--dl:${Math.random()*6}s;`;
+  starsEl.appendChild(s);
+}
+
+// Petals
+const petalsEl = document.getElementById('petals');
+const pc = ['rgba(201,150,58,.42)','rgba(240,200,96,.32)','rgba(255,240,180,.28)','rgba(60,120,80,.32)'];
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement('div'); p.className = 'petal';
+  const sz = 5+Math.random()*9, dur = 10+Math.random()*14;
+  p.style.cssText = `width:${sz}px;height:${sz*.6}px;left:${Math.random()*100}%;bottom:-20px;background:${pc[i%pc.length]};--pd:${dur}s;--pdl:${Math.random()*dur}s;`;
+  petalsEl.appendChild(p);
+}
+
+// Confetti
+function burst(cx, cy) {
+  const cols = ['#C9963A','#F0C860','#FFF5DC','#3A7050','#A07020','#FDF6E3'];
+  for (let i = 0; i < 32; i++) {
+    const d = document.createElement('div'); d.className = 'cp';
+    const sz = 4+Math.random()*5;
+    d.style.cssText = `left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;background:${cols[~~(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};transition:all .9s cubic-bezier(.25,.46,.45,.94);opacity:1;`;
+    document.body.appendChild(d);
+    const a = Math.random()*Math.PI*2, dist = 80+Math.random()*140;
+    setTimeout(()=>{ d.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) rotate(${Math.random()*360}deg)`; d.style.opacity='0'; },10);
+    setTimeout(()=>d.remove(), 1000);
+  }
+}
+
+// Open envelope → langsung kartu hijau, tanpa surat putih
+let opened = false;
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+  const env = document.getElementById('envelope');
+  env.classList.add('open');
+  setTimeout(() => {
+    const r = env.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2);
+    document.getElementById('overlay').classList.add('show');
+  }, 600);
+}
+
+function closeCard() {
+  const ov = document.getElementById('overlay');
+  ov.classList.add('closing');
+  ov.classList.remove('show');
+  setTimeout(() => {
+    ov.classList.remove('closing');
+    // Reset amplop ke posisi semula
+    const env = document.getElementById('envelope');
+    env.classList.remove('open');
+    env.style.pointerEvents = 'auto';
+    env.style.cursor = 'pointer';
+    opened = false;
+  }, 380);
+}
+
+let activeTab = 'islam';
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.msg-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+
+function shareCard() {
+  const texts = {
+    islam: `🌙 Selamat Hari Raya Idul Fitri 1446 H\nMinal 'Aidin wal Faizin — Mohon Maaf Lahir dan Batin! ✨`,
+    kristen: `🌙 Selamat Hari Raya Idul Fitri!\nMeski kita merayakan hari besar yang berbeda, kasih dan kebersamaan kita tetap satu. Terima kasih selalu hadir dalam hidupku. 🕊️`
+  };
+  const btn = document.getElementById('share-btn');
+  if (navigator.share) {
+    navigator.share({ title: 'Kartu Lebaran Idul Fitri', text: texts[activeTab] });
+  } else {
+    navigator.clipboard.writeText(texts[activeTab]).then(() => {
+      btn.textContent = '✓ Disalin!';
+      setTimeout(() => btn.textContent = '✉ Bagikan', 2000);
+    });
+  }
+}
+</script>
+</body>
+</html>
